@@ -1,7 +1,5 @@
 {
   "version": 2,
-  "buildCommand": "cd client && npm run build",
-  "outputDirectory": "client/dist",
   "routes": [
     {
       "src": "/api/getImageSize",
@@ -13,7 +11,7 @@
     },
     {
       "src": "/(.*)",
-      "dest": "/client/dist/$1"
+      "dest": "/public/$1"
     }
   ],
   "functions": {
