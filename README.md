@@ -46,7 +46,7 @@ GET /api/health
 local HttpService = game:GetService("HttpService")
 
 function getImageSize(assetId)
-    local url = "https://your-domain.vercel.app/api/getImageSize?assetId=" .. assetId
+    local url = "https://image-size-getter-roblox.vercel.app/api/getImageSize?assetId=" .. assetId
     
     local success, result = pcall(function()
         return HttpService:GetAsync(url)
@@ -67,70 +67,6 @@ if width and height then
     print("Image size:", width, "x", height)
 end
 ```
-
-## Deployment to Vercel
-
-This project is ready for deployment to Vercel:
-
-1. **Fork/Clone this repository**
-2. **Connect to Vercel:**
-   - Go to [vercel.com](https://vercel.com)
-   - Import your GitHub repository
-   - Vercel will automatically detect the configuration
-
-3. **Deploy:**
-   - Vercel will build and deploy automatically
-   - Your API will be available at `https://your-project.vercel.app`
-
-## Project Structure
-
-```
-├── api/                    # Vercel serverless functions
-│   ├── getImageSize.ts    # Main API endpoint
-│   └── health.ts          # Health check endpoint
-├── client/                # React frontend
-│   ├── src/
-│   ├── package.json       # Frontend dependencies
-│   └── vite.config.ts     # Build configuration
-├── vercel.json            # Vercel deployment config
-└── README.md
-```
-
-## Local Development
-
-1. **Install dependencies:**
-   ```bash
-   npm install
-   ```
-
-2. **Start development server:**
-   ```bash
-   npm run dev
-   ```
-
-3. **Build for production:**
-   ```bash
-   npm run build
-   ```
-
-## Vercel Limitations
-
-**Free Tier:**
-- Function execution timeout: 10 seconds
-- Limited monthly invocations
-- Cold starts possible
-
-**For high traffic (millions of requests/month):**
-- Consider upgrading to Vercel Pro ($20/month)
-- Or use alternative hosting like Railway or Render
-
-## Important Notes
-
-- Enable HTTP requests in your Roblox game settings
-- Always use `pcall()` for error handling in Roblox
-- Respect Roblox's HTTP request limits
-- Cache results when possible to improve performance
-
 ## License
 
 MIT License - feel free to use in your Roblox projects!
